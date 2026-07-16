@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="GymTracking.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:GymTracking.Views"
+    Title="GymTracking"
+    FlyoutBehavior="Disabled">
+
+    <TabBar>
+        <ShellContent
+            Title="Fundamentals"
+            Icon="dotnet_bot.png"
+            ContentTemplate="{DataTemplate views:FundamentalsPage}"
+            Route="FundamentalsPage" />
+
+        <ShellContent
+            Title="Accessories"
+            Icon="dotnet_bot.png"
+            ContentTemplate="{DataTemplate views:AccessoriesPage}"
+            Route="AccessoriesPage" />
+
+        <ShellContent
+            Title="Timer"
+            Icon="dotnet_bot.png"
+            ContentTemplate="{DataTemplate views:TimerPage}"
+            Route="TimerPage" />
+
+        <ShellContent
+            Title="Settings"
+            Icon="dotnet_bot.png"
+            ContentTemplate="{DataTemplate views:SettingsPage}"
+            Route="SettingsPage" />
+    </TabBar>
+
+</Shell>

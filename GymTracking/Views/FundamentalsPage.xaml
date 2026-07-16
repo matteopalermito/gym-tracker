@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:GymTracking.ViewModels"
+             x:Class="GymTracking.Views.FundamentalsPage"
+             x:DataType="vm:FundamentalsViewModel"
+             Title="Fundamentals">
+
+    <CollectionView x:Name="LiftsCollectionView"
+                     ItemsSource="{Binding Lifts}"
+                     Margin="16"
+                     SelectionMode="Single"
+                     SelectionChanged="OnLiftSelected">
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="vm:FundamentalLiftListItem">
+                <Grid Padding="16" ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label Text="{Binding Name}" FontSize="22" FontAttributes="Bold" />
+                        <Label Text="{Binding OneRepMax, StringFormat='1RM: {0} kg'}" FontSize="16" Opacity="0.7" />
+                    </VerticalStackLayout>
+
+                    <Label Grid.Column="1" Text="&#8250;" FontSize="28" VerticalOptions="Center" />
+                </Grid>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+
+</ContentPage>

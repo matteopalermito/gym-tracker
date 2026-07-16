@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:GymTracking.ViewModels"
+             xmlns:models="clr-namespace:GymTracking.Models"
+             x:Class="GymTracking.Views.ExerciseDetailPage"
+             x:DataType="vm:ExerciseDetailViewModel"
+             Title="{Binding ExerciseName}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <Frame Padding="16" CornerRadius="12">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Log a new set" FontSize="18" FontAttributes="Bold" />
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="Sets" FontSize="12" Opacity="0.6" />
+                            <Entry Text="{Binding NewSets}" Keyboard="Numeric" FontSize="18" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="Reps" FontSize="12" Opacity="0.6" />
+                            <Entry Text="{Binding NewReps}" Keyboard="Numeric" FontSize="18" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="2" Spacing="4">
+                            <Label Text="Weight (kg)" FontSize="12" Opacity="0.6" />
+                            <Entry Text="{Binding NewWeight}" Keyboard="Numeric" FontSize="18" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Label Text="Note (optional)" FontSize="12" Opacity="0.6" />
+                    <Entry Text="{Binding NewNote}" Placeholder="e.g. 12+12" FontSize="16" />
+
+                    <Label Text="Next time" FontSize="12" Opacity="0.6" />
+                    <Picker ItemsSource="{Binding StatusOptions}" SelectedItem="{Binding NewStatus}" FontSize="18" />
+
+                    <Button Text="Save entry" Command="{Binding AddEntryCommand}" HeightRequest="48" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="History" FontSize="18" FontAttributes="Bold" />
+
+            <CollectionView x:Name="HistoryCollectionView" ItemsSource="{Binding History}" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:AccessoryLogEntry">
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Delete"
+                                               BackgroundColor="IndianRed"
+                                               Command="{Binding Source={x:Reference HistoryCollectionView}, Path=BindingContext.RemoveEntryCommand}"
+                                               CommandParameter="{Binding .}" />
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+
+                            <Grid Padding="12" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                <Label Grid.Row="0" Grid.Column="0"
+                                       Text="{Binding Date, StringFormat='{0:dd MMM yyyy}'}"
+                                       FontSize="13" Opacity="0.6" />
+                                <Label Grid.Row="0" Grid.Column="1" Text="{Binding Status}" FontSize="14" FontAttributes="Bold" />
+
+                                <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" FontSize="18">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Sets}" />
+                                            <Span Text="x" />
+                                            <Span Text="{Binding Reps}" />
+                                            <Span Text=" @ " />
+                                            <Span Text="{Binding Weight}" />
+                                            <Span Text=" kg" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </Grid>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

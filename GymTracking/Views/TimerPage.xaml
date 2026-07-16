@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:GymTracking.ViewModels"
+             x:Class="GymTracking.Views.TimerPage"
+             x:DataType="vm:TimerViewModel"
+             Title="Rest Timer">
+
+    <VerticalStackLayout Padding="24" Spacing="24" VerticalOptions="Center">
+
+        <Label Text="{Binding TimeDisplay}"
+               FontSize="72"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <ProgressBar Progress="{Binding Progress}" HeightRequest="10" />
+
+        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+            <Button Grid.Column="0" Text="1m" Command="{Binding SetPresetCommand}" CommandParameter="60" />
+            <Button Grid.Column="1" Text="2m" Command="{Binding SetPresetCommand}" CommandParameter="120" />
+            <Button Grid.Column="2" Text="3m" Command="{Binding SetPresetCommand}" CommandParameter="180" />
+            <Button Grid.Column="3" Text="5m" Command="{Binding SetPresetCommand}" CommandParameter="300" />
+        </Grid>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+            <Button Grid.Column="0"
+                    Text="{Binding IsRunning, Converter={StaticResource StartPauseConverter}}"
+                    Command="{Binding StartOrPauseCommand}"
+                    HeightRequest="56" FontSize="20" />
+            <Button Grid.Column="1" Text="Reset" Command="{Binding ResetCommand}" HeightRequest="56" FontSize="20" />
+        </Grid>
+
+    </VerticalStackLayout>
+
+</ContentPage>
